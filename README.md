@@ -1,3 +1,19 @@
+# Microservices CI pipeline to Azure Container Registry
+
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | Deakin University SIT722 (DevOps) coursework: a GitHub Actions CI pipeline that tests a microservices app and publishes its Docker images to Azure Container Registry. Built on the unit's [week07 template](https://github.com/sit722-devops/week07). |
+| **Why it matters** | Broken code is caught before any image is built, and every published image can be traced back to the exact commit it came from. |
+| **How it works** | Python tests run for each backend service, then frontend tests. Only when all pass are the images built and pushed to the registry, tagged with the commit SHA and `latest` (`.github/workflows/ci.yml`). |
+| **Run it** | Fork the repo and add the Azure secrets and variables described in the tutorial below. |
+| **Limits** | Coursework built on the unit's template. Deployment to Kubernetes continues in [week08](https://github.com/karansoni15-create/week08). |
+
+The original unit tutorial follows.
+
+---
+
 # Week 07 – Continuous Integration with GitHub Actions
 
 In this example, we extend the application from **Week 06 – Example 01** by introducing a Continuous Integration (CI) pipeline using GitHub Actions.
