@@ -1,13 +1,14 @@
 # Microservices CI pipeline to Azure Container Registry
 
-Deakin University SIT722 (DevOps) coursework. The starter app and the tutorial below come from the unit's [week07 template](https://github.com/sit722-devops/week07); in this fork I set up and debugged the GitHub Actions CI pipeline (`.github/workflows/ci.yml`).
+## At a glance
 
-**What the pipeline does**
-- Runs the Python tests for each backend service in a matrix, and adds a frontend test stage before any image is built.
-- Builds a Docker image for every service and pushes it to Azure Container Registry, tagged with the commit SHA and `latest`, only after all tests pass.
-- Signs in to Azure with a service principal stored as a repository secret.
-
-The continuous delivery stage (deploying these images to AKS) continues in [week08](https://github.com/karansoni15-create/week08).
+| | |
+|---|---|
+| **What it is** | Deakin University SIT722 (DevOps) coursework: a GitHub Actions CI pipeline that tests a microservices app and publishes its Docker images to Azure Container Registry. Built on the unit's [week07 template](https://github.com/sit722-devops/week07). |
+| **Why it matters** | Broken code is caught before any image is built, and every published image can be traced back to the exact commit it came from. |
+| **How it works** | Python tests run for each backend service, then frontend tests. Only when all pass are the images built and pushed to the registry, tagged with the commit SHA and `latest` (`.github/workflows/ci.yml`). |
+| **Run it** | Fork the repo and add the Azure secrets and variables described in the tutorial below. |
+| **Limits** | Coursework built on the unit's template. Deployment to Kubernetes continues in [week08](https://github.com/karansoni15-create/week08). |
 
 The original unit tutorial follows.
 
