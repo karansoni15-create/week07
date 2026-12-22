@@ -1,3 +1,18 @@
+# Microservices CI pipeline to Azure Container Registry
+
+Deakin University SIT722 (DevOps) coursework. The starter app and the tutorial below come from the unit's [week07 template](https://github.com/sit722-devops/week07); in this fork I set up and debugged the GitHub Actions CI pipeline (`.github/workflows/ci.yml`).
+
+**What the pipeline does**
+- Runs the Python tests for each backend service in a matrix, and adds a frontend test stage before any image is built.
+- Builds a Docker image for every service and pushes it to Azure Container Registry, tagged with the commit SHA and `latest`, only after all tests pass.
+- Signs in to Azure with a service principal stored as a repository secret.
+
+The continuous delivery stage (deploying these images to AKS) continues in [week08](https://github.com/karansoni15-create/week08).
+
+The original unit tutorial follows.
+
+---
+
 # Week 07 – Continuous Integration with GitHub Actions
 
 In this example, we extend the application from **Week 06 – Example 01** by introducing a Continuous Integration (CI) pipeline using GitHub Actions.
